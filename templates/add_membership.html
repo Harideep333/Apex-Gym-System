@@ -1,0 +1,58 @@
+{% include 'admin_head.html'%}
+<div class="text-align-c"><h1>Membership</h1></div>
+<div class="row">
+    <div class="col-1"></div>
+    <div class="col-4">
+        <form action="add_membership_action" method="post">
+            <div class="card  mt-40">
+                <div class="form-heading mb-10"> Membership</div>
+            <div>
+                <label for="membership_title"  class="label ">Membership Title</label>
+                <input type="text" id="membership_title" name="membership_title" required placeholder="Enter Membership Title " class="input mb-10 mt-10">
+            </div>
+            <div>
+                <label for="amount" class="label ">Amount</label >
+                <input type="number" name="amount" id="amount" required placeholder="Enter Amount "  class="input mt-10 mb-10">
+            </div>
+            <div>Duration</div>
+                           <select id="duration" name="duration"    class="input mt-10 mb-10"   required>
+                             <option value="">Choose option</option>
+                             <option value="90">3 Months</option>
+                             <option value="180">6 Months</option>
+                             <option value="360"> Year</option>
+                           </select>
+            <div>
+                <label for="description"  class="label">Description </label>
+                <textarea name="description"  rows="2" cols="50" id="description"  class="input mb-10 mt-10"  placeholder="Enter Description" required ></textarea>
+            </div>
+            <div><input type="submit" value="Add" class="btn"></div>
+            </div>
+        </form>
+    </div>
+     <div class="col-1"></div>
+          <div class="col-6">
+              <div class="row mt-20">
+                    {% for membership in memberships %}
+                  <div class="col-6">
+                      <div class="card2 ml-10 mt-10 mr-10 ">
+                          <div class="text-align-c"><b>Membership list</b> </div>
+                          <div class="mb-20" >
+                              <div class="">
+                                  <div><b>Membership title</b> : {{membership['membership_title']}}</div>
+                              </div>
+                              <div class="">
+                                  <div>Amount   $<b> {{membership['amount']}}</b></div>
+                              </div>
+                              <div class="">
+                                  <div><b>Duration</b>  :{{membership['duration']}} Days </div>
+                              </div>
+                              <div class="">
+                                  <div> <b>Description</b>  :{{membership['description']}}</div>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+                  {% endfor %}
+              </div>
+          </div>
+</div>

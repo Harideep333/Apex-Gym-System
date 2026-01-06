@@ -1,0 +1,57 @@
+{% include 'links.html' %}
+{% include 'customer_head.html'%}
+<div  class="text-align-c"><h2> payment list</h2></div>
+<div class="row">
+    <div class="col-1"></div>
+    <div class="col-3">
+        <div class="card2 ">
+            <div class="text-align-c"><b>Membership</b></div>
+            <div class="p-2">
+                <div class=""> Package <b>{{membership['membership_title']}}</b></div>
+            </div>
+            <div class="p-2">
+                <div>Amount $ <b>{{membership['amount']}}</b></div>
+            </div>
+            <div class="p-2">
+                <div> Duration    {{membership['duration']}} Days </div>
+            </div>
+            <div class="p-2">
+                <div style="height:50px; overflow; auto">  Description {{membership['description']}}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-2"></div>
+    <div class="col-4">
+        <div class="card mt-10">
+            <form action="enroll_membership_action", method="post">
+                <div class="text-align-c"><h2>Payment</h2> </div>
+                     <div>
+                           <input type="hidden" name="membership_id" id=" membership_id" value="{{membership['_id']}}">
+                            <input type="hidden" name="amount" id=" amount"  value={{membership['amount']}}>
+                     </div>
+                              <label>  Amount</label>
+                               <div>  $   {{membership['amount']}}   </div>
+                      <div class="mt-2">
+                             <label for="card_number"> Card number </label>
+                            <input type="number" name="card_number" id="card_number"  class="input mb-10 mt-10" placeholder="Enter card number" required>
+                      </div>
+                      <div class="mt-2">
+                             <label for="card_type"> Card type </label>
+                             <input type="text" name="card_type" id="card_type"  class="input mb-10 mt-10" placeholder="Enter card type" required>
+                       </div>
+                       <div class="mt-2">
+                              <label for="name_on_card"> Name on card </label>
+                              <input type="text" name="name_on_card" id="name_on_card"  class="input mb-10 mt-10" placeholder="Enter name on card" required>
+                       </div>
+                       <div class="mt-2">
+                               <label for="cvv"> CVV </label>
+                               <input type="text" name="cvv" id="cvv" class="input mb-10 mt-10" placeholder="Enter cvv" required>
+                       </div>
+
+                      <div class="mt-4">
+                              <input type="submit" value="Pay " class="btn  w-100">
+                       </div>
+            </form>
+        </div>
+    </div>
+</div>

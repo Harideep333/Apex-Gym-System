@@ -1,0 +1,41 @@
+{%  if session['role']=='admin' %}
+   {% include 'admin_head.html' %}
+{% elif  session['role']=='trainer' %}
+ {% include 'trainer_head.html' %}
+{% elif  session['role']=='customer' %}
+ {% include 'customer_head.html' %}
+{% endif%}
+<div class="text-align-c"><h1> Payment</h1></div>
+<div class="row mt-20">
+            {% for payment in payments %}
+          <div class="col-3">
+              <div class="card2 ml-10 mt-10 mr-10 ">
+                  <div class="text-align-c"><b>Payment </b> </div>
+                  <div class="mb-20" >
+                      <input type="hidden" value="{{booking_id}}" name="booking_id">
+                      <div class="mt-5">
+                          <div><b>Amount</b> : {{payment['amount']}}</div>
+                      </div>
+                      <div class="mt-5">
+                          <div><b> Payment  Date</b> {{payment['payment_date'].strftime("%d %h %Y")}}</div>
+                      </div>
+                      <div class="mt-5">
+                          <div> <b>Card type</b>  :{{payment['card_type']}} </div>
+                       </div>
+                      <div class="mt-5">
+                          <div> <b>Card Number</b>  :{{payment['card_number']}} </div>
+                      </div>
+                      <div class="mt-5">
+                          <div> <b>Name On Card</b>  :{{payment['name_on_card']}} </div>
+                      </div>
+                      <div class="mt-5">
+                          <div> <b>Status</b>  :{{payment['status']}} </div>
+                      </div>
+                       <div class="mt-5">
+                          <div> <b>Cvv</b>  :{{payment['cvv']}} </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          {% endfor %}
+</div>

@@ -1,0 +1,54 @@
+{% include 'links.html'%}
+{% include 'admin_head.html'%}
+<div class="text-align-c"><h1> Add Schedule</h1></div>
+<div class="row">
+    <div class="col-4"></div>
+    <div class="col-4">
+        <form action="add_schedule_action" method="post">
+            <div class="card mt-20" >
+                <div class="form-heading mb-10">  Adding Schedule</div>
+                 <input type="hidden" name="course_id" value="{{course_id}}">
+                <div class="row">
+                    <div class="col-6 p-5">
+                        <label for="start_date"  class="label ">  Start Date</label>
+                        <input type="date" id="start_date" name="start_date" required placeholder="Enter Date " class="input mb-10 mt-10">
+                    </div>
+                    <div class="col-6 p-5">
+                        <label for="end_date"  class="label ">End Date</label>
+                        <input type="date" id="end_date" name="end_date" required placeholder="Enter End Date " class="input mb-10 mt-10">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-6 p-5">
+                        <label for="start_time"  class="label ">Start Time</label>
+                        <input type="time" id="start_time" name="start_time" required placeholder="Enter Start Time " class="input mb-10 mt-10">
+                    </div>
+                    <div class="col-6 p-5">
+                        <label for="end_time" class="label ">End Time</label >
+                        <input type="time" name="end_time" id="end_time" required placeholder="Enter Time "  class="input mt-10 mb-10">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-6 p-5">
+                       <label for="price" class="label ">Price</label >
+                        <input type="number" name="price" id="price" required placeholder="Enter Price "  class="input mt-10 mb-10">
+                    </div>
+                    <div class="col-6 p-5">
+                        <label for="no_of_customers_allowed" class="label ">No Of Customers Allowed</label >
+                        <input type="number" name="no_of_customers_allowed" id="no_of_customers_allowed" required placeholder="Enter No Of Customers Allowed "  class="input mt-10 mb-10">
+                    </div>
+                </div>
+                    <div>
+                         <label class="label">Select Trainer</label>
+                          <select name="trainer_id" required class="input mb-10 mt-10">
+                              <option value=""> Select Trainer</option>
+                               {% for trainer in trainers %}
+                              <option value="{{trainer['_id']}}">{{trainer['name']}}</option>
+                              {% endfor %}
+                          </select>
+                    </div>
+                <div><input type="submit" value="Add Schedule" class="btn"></div>
+            </div>
+        </form>
+    </div>
+</div>

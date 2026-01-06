@@ -1,0 +1,89 @@
+{%  if session['role']=='admin' %}
+   {% include 'admin_head.html' %}
+{% elif  session['role']=='trainer' %}
+ {% include 'trainer_head.html' %}
+{% elif  session['role']=='customer' %}
+ {% include 'customer_head.html' %}
+{% endif%}
+<div class="text-align-c"><h1>Bookings</h1></div>
+<div class="">
+ {% for booking in bookings%}
+    {% set customer = get_customer_by_customer_id(booking['customer_id'])%}
+    {% set schedule = get_schedule_by_schedule_id(booking['schedule_id'])%}
+    {% set course=get_course_by_schedule_id(schedule['course_id'])%}
+    {% set trainer =get_trainer_by_schedule_id(schedule['trainer_id'])%}
+    {% set enrollment=get_enrollment_by_customer_id(customer['enrollment_id'])%}
+    {% set membership=get_membership_by_enrollment_id(enrollment['membership_id'])%}
+    <div class="card2 row mt-10 mr-10 ml-10">
+
+        <div class="col-3">
+            <div class="" >
+                <div class="mt-10 " style="color:green; font-size:25px;" ><b> Course $ </b><b>{{booking['amount']}}</b> </div>
+                 <div class="mt-10"><b> Status </b>:{{booking['status']}} </div>
+                 <div class="mt-10"><b> Membership Title </b>:{{membership['membership_title']}} </div>
+                 <div class="mt-10"><b>Membership  Amount </b>:{{membership['amount']}} </div>
+                  <div class="mt-10"><b> Duration </b>:{{membership['duration']}} </div>
+           </div>
+        </div>
+        <div class="col-3">
+            <div class="mt-5">
+                <div class="mt-5">
+                <div><b>Course Title</b> :{{course['course_title']}}</div>
+            </div>
+                <div><b>Start Date</b> : {{schedule['start_date'].strftime("%d %h %Y")}}</div>
+            </div>
+            <div class="mt-5">
+                <div><b>End Date</b> {{schedule['end_date'].strftime("%d %h %Y")}}</div>
+            </div>
+            <div class="mt-5">
+                <div> <b>Start Time</b>  :{{schedule['start_time'].strftime("%I:%M %p")}} </div>
+            </div>
+            <div class="mt-5">
+                <div> <b>End Time</b>  :{{schedule['end_time'].strftime("%I:%M %p")}}</div>
+            </div>
+            <div class="mt-10"><b> Membership Starts </b>:{{enrollment['start_date'].strftime("%d %h %Y")}} </div>
+            <div class="mt-10"><b> Membership Ends </b>:{{enrollment['end_date'].strftime("%d %h %Y")}} </div>
+        </div>
+        <div class="col-3">
+            <div class=""><h2>Customer Details</h2></div>
+            <div class="mt-10"><b> Customer </b>:{{customer['first_name']}} </div>
+            <div class="mt-10"><b> Last Name </b>:{{customer['last_name']}} </div>
+            <div class="mt-10"><b> email </b>:{{customer['email']}} </div>
+            <div class="mt-10"><b> phone </b>:{{customer['phone']}} </div>
+            <div class="mt-10"><b> height </b>:{{customer['height']}} </div>
+            <div class="mt-10"><b> weight </b>:{{customer['weight']}} </div>
+             <div class="mt-10"><b> address </b>:{{customer['address']}} </div>
+            {% if session['role']=='trainer'%}
+            <div class="row">
+                <div class="col-6 mt-30 "><a href="/add_food_diet?booking_id={{booking['_id']}}" class="btn">Add Food Diet</a></div>
+                <div class="col-6 mt-30 "><a href="/view_food_diet?booking_id={{booking['_id']}}" class="btn" >View Food Diet</a> </div>
+            </div>
+            {%endif%}
+            {% if session['role']=='customer'%}
+            <div class="row">
+                <div class="col-6 mt-20 "><a href="/view_exercise_diet?booking_id={{booking['_id']}}" class="btn">View Exercise Diet</a></div>
+                <div class="col-6 mt-20 "><a href="/view_food_diet?booking_id={{booking['_id']}}" class="btn" >View Food Diet</a> </div>
+            </div>
+            {%endif%}
+        </div>
+        <div class="col-3">
+            <div class=""><h2>Trainer Details</h2></div>
+            <div class="mt-10"><b> Name </b>:{{trainer['name']}} </div>
+            <div class="mt-10"><b> email </b>:{{trainer['email']}} </div>
+            <div class="mt-10"><b> phone </b>:{{trainer['phone']}} </div>
+            <div class="mt-10"><b> address </b>:{{trainer['address']}} </div>
+            <div class="mt-10"><b> Experience </b>:{{trainer['experience']}} </div>
+            <div class="mt-10"><b> Gender </b>:{{trainer['gender']}} </div>
+            {% if session['role']=='trainer'%}
+            <div class="row">
+                <div class="col-6 mt-50 "><a href="/add_exercise_diet?booking_id={{booking['_id']}}" class="btn">Add Exercise Diet</a></div>
+                <div class="col-6 mt-50 "><a href="/view_exercise_diet?booking_id={{booking['_id']}}" class="btn" >View Exercise Diet</a> </div>
+            </div>
+            {%endif%}
+             {% if session['role']=='customer'%}
+             <div class=" mt-50 "><a href="/view_payment?booking_id={{booking['_id']}}" class="btn" >View Payment</a> </div>
+             {%endif%}
+        </div>
+    </div>
+{%endfor%}
+</div>

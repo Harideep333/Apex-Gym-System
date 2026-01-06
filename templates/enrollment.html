@@ -1,0 +1,23 @@
+{% include 'customer_head.html'%}
+{% include 'links.html'%}
+<div class="row mt-30" >
+    <div class="col-1"></div>
+    <div class="col-2"></div>
+    <div class="col-4">
+        <form action="enrollment_action" method="post">
+            <div class="card  mt-100">
+                <div class="form-heading mb-10"> Enrollment</div>
+                <input type="text" name="enrollment_id" value="{{enrollment_id}}">
+                <div>
+                    <label for="start_date"  class="label ">Start_date</label>
+                    <input type="text" id="start_date" name="start_date" value="{{enrollment['start_date']}}"  class="input mb-10 mt-10">
+                </div>
+               <div>
+                    <label for="end_date"  class="label ">End date</label>
+                    <input type="text" id="end_date" name="end_date" value="{{enrollment['end_date']}}"  class="input mb-10 mt-10">
+                </div>
+                <div><input type="submit" value="Add" class="btn"></div>
+            </div>
+        </form>
+    </div>
+</div>

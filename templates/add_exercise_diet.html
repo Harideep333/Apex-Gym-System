@@ -1,0 +1,28 @@
+{%  if session['role']=='admin' %}
+   {% include 'admin_head.html' %}
+{% elif  session['role']=='trainer' %}
+ {% include 'trainer_head.html' %}
+{% elif  session['role']=='customer' %}
+ {% include 'customer_head.html' %}
+{% endif%}
+<div class="text-align-c"><h1>Exercise Diet</h1></div>
+<div class="row">
+    <div class="col-4"></div>
+    <div class="col-4">
+        <form action="add_exercise_diet_action" method="post">
+            <div class="card  mt-40">
+                <div class="form-heading mb-10"> Exercise Diet</div>
+            <input type="hidden" name="booking_id" value="{{booking_id}}">
+            <div>
+                <label for="exercise_title" class="label ">Exercise Title</label >
+                <input type="text" name="exercise_title" id="exercise_title" required placeholder="Enter Exercise Title "  class="input mt-10 mb-10">
+            </div>
+            <div>
+                <label for="description"  class="label">Description </label>
+                <textarea name="description"  rows="2" cols="50" id="description"  class="input mb-10 mt-10"  placeholder="Enter Description" required ></textarea>
+            </div>
+            <div><input type="submit" value="Add" class="btn"></div>
+            </div>
+        </form>
+    </div>
+</div>

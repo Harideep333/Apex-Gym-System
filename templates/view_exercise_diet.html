@@ -1,0 +1,29 @@
+{%  if session['role']=='admin' %}
+   {% include 'admin_head.html' %}
+{% elif  session['role']=='trainer' %}
+ {% include 'trainer_head.html' %}
+{% elif  session['role']=='customer' %}
+ {% include 'customer_head.html' %}
+{% endif%}
+<div class="text-align-c"><h1>Exercise Diet</h1></div>
+<div class="row mt-20">
+            {% for exercise_diet in exercise_diets %}
+          <div class="col-3">
+              <div class="card2 ml-10 mt-10 mr-10 ">
+                  <div class="text-align-c"><b>Exercise Diet </b> </div>
+                  <div class="mb-20" >
+                      <input type="hidden" value="{{booking_id}}" name="booking_id">
+                      <div class="mt-5">
+                          <div><b>Exercise Title</b> : {{exercise_diet['exercise_title']}}</div>
+                      </div>
+                      <div class="mt-5">
+                          <div><b> Date</b> {{exercise_diet['date'].strftime("%d %h %Y")}}</div>
+                      </div>
+                      <div class="mt-5">
+                          <div> <b>Description</b>  :{{exercise_diet['description']}} </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          {% endfor %}
+</div>

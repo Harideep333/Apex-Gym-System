@@ -1,0 +1,43 @@
+{%  if session['role']=='admin' %}
+   {% include 'admin_head.html' %}
+{% elif  session['role']=='trainer' %}
+ {% include 'trainer_head.html' %}
+{% elif  session['role']=='customer' %}
+ {% include 'customer_head.html' %}
+{% endif%}
+<div class="row">
+    <div class="col-4"></div>
+   <div class="col-4">
+        <div class="card mt-20">
+            <form action="book_schedule_action", method="post">
+                <div class="text-align-c"><h2>Payment</h2> </div>
+                     <div>
+                           <input type="hidden" name="schedule_id" id="schedule_id" value="{{schedule['_id']}}">
+                            <input type="hidden" name="amount" id=" amount"  value={{schedule['price']}}>
+                     </div>
+                              <label>  Amount</label>
+                               <div>  $   {{schedule['price']}}   </div>
+                      <div class="mt-2">
+                             <label for="card_number"> Card number </label>
+                            <input type="number" name="card_number" id="card_number"  class="input mb-10 mt-10" placeholder="Enter card number" required>
+                      </div>
+                      <div class="mt-2">
+                             <label for="card_type"> Card type </label>
+                             <input type="text" name="card_type" id="card_type"  class="input mb-10 mt-10" placeholder="Enter card type" required>
+                       </div>
+                       <div class="mt-2">
+                              <label for="name_on_card"> Name on card </label>
+                              <input type="text" name="name_on_card" id="name_on_card"  class="input mb-10 mt-10" placeholder="Enter name on card" required>
+                       </div>
+                       <div class="mt-2">
+                               <label for="cvv"> CVV </label>
+                               <input type="text" name="cvv" id="cvv" class="input mb-10 mt-10" placeholder="Enter cvv" required>
+                       </div>
+
+                      <div class="mt-4">
+                              <input type="submit" value="Pay " class="btn  w-100">
+                       </div>
+            </form>
+        </div>
+    </div>
+</div>

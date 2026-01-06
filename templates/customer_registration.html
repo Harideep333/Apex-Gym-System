@@ -1,0 +1,67 @@
+{% include 'main_head.html'%}
+{% include 'links.html'%}
+<div class="row mt-10" >
+    <div class="col-1"></div>
+    <div class="col-4">
+        <img class="w-100" src="https://static.vecteezy.com/system/resources/thumbnails/046/319/194/small_2x/fit-man-with-dumbbell-and-green-smoothie-on-transparent-background-png.png">
+    </div>
+    <div class="col-2"></div>
+    <div class="col-4">
+        <form action="customer_registration_action" method="post" enctype="multipart/form-data">
+            <div  class="card mt-40" >
+                <div class="form-heading mb-10"> Customer Registration</div>
+                <div class="row">
+                    <div class="col-6 p-5">
+                        <label for="first_name"  class="label ">First Name</label>
+                        <input type="text" id="first_name" name="first_name" required placeholder="Enter First name " class="input mb-10 mt-10">
+                    </div>
+                    <div class="col-6 p-5">
+                        <label for="last_name"  class="label "> Last Name</label>
+                        <input type="text" id="last_name" name="last_name" required placeholder="Enter Last name " class="input mb-10 mt-10">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-6 p-5">
+                        <label for="email"  class="label ">Email</label>
+                        <input type="email" id="email" name="email" required placeholder="Enter Email " class="input mb-10 mt-10">
+                    </div>
+                    <div class="col-6 p-5">
+                        <label for="phone"  class="label ">Phone</label>
+                        <input type="number" id="phone" name="phone" required placeholder="Enter Phone number " class="input mb-10 mt-10">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-6 p-5">
+                        <label> Gender</label>
+                        <div class=" ml-50">  <input type="radio" name="gender" value="male">Male</div>
+                        <div class=" ml-50">    <input type="radio" name="gender" value="female">Female</div>
+                    </div>
+                    <div class="col-6 p-5">
+                        <label for="height"  class="label">Height</label>
+                        <input type="text" id="height" name="height" required placeholder="Enter  height " class="input mb-10 mt-10">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-6 p-5">
+                        <label for="Password" class="label ">Password</label >
+                        <input type="Password" name="password" id="Password" required placeholder="Enter Password "  class="input mt-10 mb-10">
+                    </div>
+                    <div class="col-6 p-5">
+                        <label for="weight"  class="label">Weight</label>
+                        <input type="text" id="weight" name="weight" required placeholder="Enter  Weight " class="input mb-10 mt-10">
+                    </div>
+                </div>
+                <div>
+                    <label for="address"  class="label">Address </label>
+                    <textarea name="address"  rows="2" cols="50" id="address"  class="input mb-10 mt-10"  placeholder="Enter Address" required ></textarea>
+                </div>
+                <div class="mt-5">
+                    <label for="profile_picture">Upload photo or file</label>
+                    <input type="file" name="profile_picture" id="profile_picture" >
+                </div>
+                <div><input type="submit" value="Register" class="btn mt-5"></div>
+            </div>
+        </form>
+    </div>
+</div>
+

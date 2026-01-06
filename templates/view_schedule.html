@@ -1,0 +1,57 @@
+{%  if session['role']=='admin' %}
+   {% include 'admin_head.html' %}
+{% elif  session['role']=='trainer' %}
+ {% include 'trainer_head.html' %}
+{% elif  session['role']=='customer' %}
+ {% include 'customer_head.html' %}
+{% endif%}
+<div class="text-align-c"><h1>Schedules</h1></div>
+<div class="row mt-20">
+            {% for schedule in schedules %}
+            {% set number_of_bookings=get_number_of_bookings_by_schedule_id(schedule['_id'])%}
+           {% if 'trainer_id' in schedule%}
+            {% set trainer=get_trainer_by_trainer_id(schedule['trainer_id']) %}
+           {% endif%}
+          <div class="col-3">
+              <div class="card2 ml-10 mt-10 mr-10 ">
+                  <div class="text-align-c"><b>Schedule </b> </div>
+                  <div class="mb-20" >
+                      <div class="mt-5">
+                          <div style="font-size:20px; color:green;"> $ <b>{{schedule['price']}}</b>  </div>
+                      </div>
+                       {% if 'trainer_id' in schedule%}
+                        <div class="mt-5">
+                          <div><b>Trainer Name</b> : {{trainer['name']}}</div>
+                      </div>
+                      {% endif%}
+                      <div class="mt-5">
+                          <div><b>Start Date</b> : {{schedule['start_date'].strftime("%d %h %Y")}}</div>
+                      </div>
+                      <div class="mt-5">
+                          <div><b>End Date</b> {{schedule['end_date'].strftime("%d %h %Y")}}</div>
+                      </div>
+                      <div class="mt-5">
+                          <div> <b>Start Time</b>  :{{schedule['start_time'].strftime("%I:%M %p")}} </div>
+                      </div>
+                      <div class="mt-5">
+                          <div> <b>End Time</b>  :{{schedule['end_time'].strftime("%I:%M %p")}}</div>
+                      </div>
+                       <div class="mt-5">
+                          <div> Persons Allowed :<b>{{schedule['no_of_customers_allowed']}}</b></div>
+                      </div>
+                        <div> persons Booked : <b>{{(number_of_bookings)}}</b></div>
+                       <div class="mt-5">
+                          <div>Available :<b>{{int(schedule['no_of_customers_allowed'])-int(number_of_bookings)}}</b></div>
+                      </div>
+                      {% if session['role']== 'customer' %}
+                       {% if no_of_customers_allowed!=0%}
+                      <div class="mt-20 text-align-c">
+                        <a href="book_schedule?schedule_id={{schedule['_id']}}" class=" btn-primary w-100">Book Schedule</a>
+                     </div>
+                      {%endif%}
+                      {%endif%}
+                  </div>
+              </div>
+          </div>
+          {% endfor %}
+</div>

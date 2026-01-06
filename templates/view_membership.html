@@ -1,0 +1,28 @@
+{% include 'main_head.html'%}
+<div class="text-align-c"><h2>Membership</h2></div>
+<div class="row mt-20">
+            {% for membership in memberships %}
+          <div class="col-3">
+              <div class="card2 ml-10 mt-10 mr-10 ">
+                  <div class="text-align-c"><b>Membership list</b> </div>
+                  <div class="mb-20" >
+                      <div class="">
+                          <div>Membership title : {{membership['membership_title']}}</div>
+                      </div>
+                      <div class="">
+                          <div >Amount   $<b> {{membership['amount']}}</b></div>
+                      </div>
+                      <div class="">
+                          <div>Duration  :{{membership['duration']}} Days </div>
+                      </div>
+                      <div class="">
+                          <div>Description  :{{membership['description']}}</div>
+                      </div>
+                      <div class="mt-20">
+                        <a href="enroll_membership?membership_id={{membership['_id']}}" class=" btn-primary w-100"> Enroll membership</a>
+                     </div>
+                  </div>
+              </div>
+          </div>
+          {% endfor %}
+</div>

@@ -1,0 +1,29 @@
+
+{%  if session['role']=='admin' %}
+   {% include 'admin_head.html' %}
+{% elif  session['role']=='trainer' %}
+ {% include 'trainer_head.html' %}
+{% elif  session['role']=='customer' %}
+ {% include 'customer_head.html' %}
+{% endif%}
+<div class="text-align-c"><h1>Courses</h1></div>
+
+<div class="row">
+    {% for course in courses %}
+    <div class="col-3 ">
+        <div class="card2 mt-20 ml-10 mr-10 ">
+             <div>
+                 <img  class="card2-img" src="../static/profiles/{{course['profile_picture']}}" width="120" height="120" >
+             </div>
+             <div class="text-align-c"><b>Course</b></div>
+             <div class="" >
+                     <div class="mt-10"><b> Course Title </b>:{{course['course_title']}} </div>
+             </div>
+             <div class="">
+                    <div style="height:50px; overflow; auto"><b>Description</b>: {{course['description']}}</div>
+             </div>
+                <div class="text-align-c"><a href="/view_schedule?course_id={{course['_id']}}" class="btn-primary">View Schedule</a></div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
